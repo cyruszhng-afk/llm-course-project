@@ -23,12 +23,17 @@
 html,
 body {
   margin: 0;
-  min-height: 100%;
+  height: 100%;
 }
 
 body {
   font-family: "Noto Sans SC", sans-serif;
   color: var(--text);
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
   background:
     radial-gradient(circle at top left, rgba(255, 196, 133, 0.65), transparent 28%),
     radial-gradient(circle at right center, rgba(123, 181, 170, 0.32), transparent 32%),
@@ -64,6 +69,8 @@ body::after {
 .page-shell {
   width: min(1180px, calc(100% - 32px));
   margin: 24px auto;
+  height: calc(100dvh - 48px);
+  min-height: 0;
   display: grid;
   grid-template-columns: 360px minmax(0, 1fr);
   gap: 20px;
@@ -72,6 +79,7 @@ body::after {
 .panel {
   position: relative;
   z-index: 1;
+  min-height: 0;
   background: var(--panel);
   border: 1px solid rgba(255, 255, 255, 0.6);
   border-radius: var(--radius-xl);
@@ -84,6 +92,7 @@ body::after {
   display: flex;
   flex-direction: column;
   gap: 18px;
+  overflow: auto;
 }
 
 .eyebrow {
@@ -215,9 +224,11 @@ button:disabled {
 .chat-panel {
   padding: 22px;
   display: grid;
-  grid-template-rows: auto auto minmax(320px, 1fr) auto auto;
+  grid-template-rows: auto auto minmax(0, 1fr) auto auto;
   gap: 16px;
-  min-height: calc(100vh - 48px);
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
 }
 
 .chat-header,
@@ -243,10 +254,33 @@ button:disabled {
   border: 1px solid rgba(28, 36, 48, 0.08);
   border-radius: 24px;
   padding: 18px;
+  min-height: 0;
   overflow: auto;
   display: flex;
   flex-direction: column;
   gap: 14px;
+}
+
+.intro-panel::-webkit-scrollbar,
+.chat-list::-webkit-scrollbar {
+  width: 10px;
+}
+
+.intro-panel::-webkit-scrollbar-track,
+.chat-list::-webkit-scrollbar-track {
+  background: rgba(20, 35, 48, 0.05);
+  border-radius: 999px;
+}
+
+.intro-panel::-webkit-scrollbar-thumb,
+.chat-list::-webkit-scrollbar-thumb {
+  background: rgba(214, 97, 60, 0.42);
+  border-radius: 999px;
+}
+
+.intro-panel::-webkit-scrollbar-thumb:hover,
+.chat-list::-webkit-scrollbar-thumb:hover {
+  background: rgba(214, 97, 60, 0.62);
 }
 
 .welcome-card {
@@ -359,18 +393,22 @@ button:disabled {
 @media (max-width: 960px) {
   .page-shell {
     width: min(100% - 24px, 100%);
+    height: calc(100dvh - 24px);
     grid-template-columns: 1fr;
+    grid-template-rows: minmax(250px, 0.9fr) minmax(0, 1.1fr);
   }
 
   .chat-panel {
-    min-height: auto;
+    height: 100%;
   }
 }
 
 @media (max-width: 640px) {
   .page-shell {
     width: calc(100% - 16px);
-    margin: 8px auto 16px;
+    height: calc(100dvh - 16px);
+    margin: 8px auto;
+    grid-template-rows: minmax(220px, 0.85fr) minmax(0, 1.15fr);
   }
 
   .intro-panel,
