@@ -35,31 +35,5 @@
 - 模型：`qwen3.6-plus`
 - 官方兼容接口：`https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions`
 
-请不要使用你导出文件里的自定义 `openAiCompatible` 域名。当前浏览器环境下该域名证书不匹配，无法作为公开静态网页接口地址使用。
-
-## 部署到 GitHub Pages
-
-1. 在 GitHub 上创建一个新的仓库。
-2. 把当前文件夹里的项目文件推送到仓库。
-3. 在 GitHub 仓库进入 `Settings > Pages`。
-4. 在 `Build and deployment` 中选择 `Deploy from a branch`。
-5. 选择 `main` 分支和根目录 `/`。
-6. 保存后等待 GitHub Pages 生成公开链接。
-
-生成链接后，项目通常会发布到：
-
-- `https://你的用户名.github.io/仓库名/`
-
-## 如果你要绑定自己的阿里云域名
-
-1. 在仓库根目录新增一个名为 `CNAME` 的文件，内容写你的域名，例如：`chat.yourdomain.com`
-2. 在阿里云云解析 DNS 中添加一条 `CNAME` 记录，指向你的 GitHub Pages 地址。
-3. 等待 GitHub Pages 检查 DNS 并自动签发 HTTPS 证书。
-
-## 提交前检查
-
-1. 页面能正常打开。
-2. 输入 API Key 后模型能成功回复。
-3. 多轮追问时模型能结合上文继续回答。
 4. 链接是公开可访问的 HTTPS 地址。
 5. 仓库里没有 API Key、截图中的密钥或其他隐私信息。
