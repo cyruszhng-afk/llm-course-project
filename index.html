@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Qwen 多轮对话助手</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <aside class="panel intro-panel">
+        <p class="eyebrow">LLM Homework 01</p>
+        <h1>Qwen 多轮对话助手</h1>
+        <p class="lede">
+          使用阿里云百炼 OpenAI 兼容接口完成连续对话。页面只在当前会话内保留上下文，不保存 API Key。
+        </p>
+
+        <section class="stack-card">
+          <h2>使用说明</h2>
+          <ol class="guide-list">
+            <li>输入你自己的百炼 API Key。</li>
+            <li>提出第一个问题，等待模型回复。</li>
+            <li>继续追问或要求改写，模型会携带本轮历史继续回答。</li>
+          </ol>
+        </section>
+
+        <section class="stack-card">
+          <div class="field-heading">
+            <label for="apiKeyInput">API Key</label>
+            <span>仅在当前页面内存中使用</span>
+          </div>
+          <div class="key-row">
+            <input
+              id="apiKeyInput"
+              type="password"
+              placeholder="输入阿里云百炼 API Key"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button id="toggleKeyButton" type="button" class="ghost-button">显示</button>
+          </div>
+          <p class="field-tip">不要把 Key 写进代码、截图或公开页面。</p>
+        </section>
+
+        <section class="stack-card meta-card">
+          <div>
+            <span>模型</span>
+            <strong>qwen3.6-plus</strong>
+          </div>
+          <div>
+            <span>接口</span>
+            <strong>DashScope OpenAI Compatible</strong>
+          </div>
+          <div>
+            <span>部署</span>
+            <strong>GitHub Pages</strong>
+          </div>
+        </section>
+      </aside>
+
+      <main class="panel chat-panel">
+        <header class="chat-header">
+          <div>
+            <p class="eyebrow">Multi-turn Chat</p>
+            <h2>连续对话区</h2>
+          </div>
+          <button id="clearButton" type="button" class="ghost-button">重新开始</button>
+        </header>
+
+        <div id="statusBanner" class="status-banner" aria-live="polite"></div>
+
+        <section id="chatList" class="chat-list" aria-live="polite"></section>
+
+        <div class="prompt-chip-row" aria-label="快捷提问">
+          <button type="button" class="prompt-chip" data-prompt="帮我安排今晚 2 小时的复习计划。">
+            生成复习计划
+          </button>
+          <button type="button" class="prompt-chip" data-prompt="把上一条回答改成更适合考试前一天复习的版本。">
+            继续修改
+          </button>
+          <button type="button" class="prompt-chip" data-prompt="请把答案压缩成 5 条要点。">
+            压缩为要点
+          </button>
+        </div>
+
+        <form id="composerForm" class="composer-form">
+          <label for="promptInput">输入你的问题</label>
+          <textarea
+            id="promptInput"
+            rows="4"
+            placeholder="例如：请先帮我规划一个学习方案，然后我会继续追问让你逐步优化。"
+          ></textarea>
+          <div class="composer-footer">
+            <p>Enter 发送，Shift + Enter 换行</p>
+            <button id="sendButton" type="submit" class="primary-button">发送给 Qwen</button>
+          </div>
+        </form>
+      </main>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
